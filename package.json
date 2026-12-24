@@ -1,0 +1,65 @@
+{
+  "name": "bb-plugin-security-audit",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nikisidiman/bb-plugin-security-audit.git"
+  },
+  "keywords": [
+    "bb-plugin",
+    "audit",
+    "vulnerabilities",
+    "code-review",
+    "devops",
+    "servers"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Security Audit",
+    "description": "Audit each project for security holes, choose what to fix, and have a new audit verify every fix.",
+    "branding": {
+      "icon": "./icons/shield.svg",
+      "experimental_icons": {
+        "shield": "./icons/shield.svg"
+      }
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "security",
+    "screenshots": [
+      "./screenshots/overview.png"
+    ],
+    "secondaryCategories": [
+      "code-and-reviews"
+    ]
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.5.1",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "better-sqlite3": "^13.0.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cron-parser": "^5.5.0",
+    "hono": "^4.11.9",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "typescript": "^5.7.0"
+  },
+  "scripts": {
+    "test": "bb plugin build . && sed 's#\"./server\"#\"./dist/server.js\"#' test.mts > test.run.mts && node --experimental-strip-types test.run.mts; code=$?; rm -f test.run.mts; exit $code"
+  }
+}
